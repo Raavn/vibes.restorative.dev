@@ -9,7 +9,7 @@ import { buildRoadmap, gainText, ROADMAP_LIMIT } from './roadmap.js';
 import { NO_SCARES, buildScares, unchecked } from './scares.js';
 import { STYLE } from './style.js';
 
-const HELP_URL = 'https://vibecodedshit.com';
+const HELP_URL = 'https://vibes.restorative.dev';
 const NOT_COLLECTED = '<p class="muted">not collected</p>';
 
 function table(head: { text: string; num?: boolean }[], rows: string[][]): string {

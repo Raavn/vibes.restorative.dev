@@ -3,7 +3,7 @@
 // bot token; it POSTs the message to X's notify endpoint with AIMEKO_TOKEN.
 
 const DEFAULT_NOTIFY_BASE_URL = "https://x.aimeko.com";
-const PAGE = "vibecodedshit.com";
+const PAGE = "vibes.restorative.dev";
 
 // Vendored from theloop/src/lib/bot-detection.ts: keeps crawlers and
 // link-preview bots from firing the ping.

@@ -19,13 +19,13 @@ import { NotAGitRepositoryError } from './scope/build.js';
 import { ToolError } from './scope/types.js';
 export { EXIT } from './commands/common.js';
 export { summarize } from './commands/summary.js';
-const USAGE = `Usage: vibecodedshit scan <path> [--preview] [--as-of YYYY-MM-DD] [--out <file>] [--methodology <version>]
-       vibecodedshit report <run.json> [--out <file>]
-       vibecodedshit diff <before.json> <after.json> [--json]
-       vibecodedshit route <run.json> --out <dir>
-       vibecodedshit route --check <dir> <run.json>
-       vibecodedshit card <run.json> --history <dir> [--out <file>]
-       vibecodedshit submit <run.json> --email <addr> [--confirm] [--newsletter] [--include-repo-name] [--summary-file <path>]
+const USAGE = `Usage: restorative-vibes scan <path> [--preview] [--as-of YYYY-MM-DD] [--out <file>] [--methodology <version>]
+       restorative-vibes report <run.json> [--out <file>]
+       restorative-vibes diff <before.json> <after.json> [--json]
+       restorative-vibes route <run.json> --out <dir>
+       restorative-vibes route --check <dir> <run.json>
+       restorative-vibes card <run.json> --history <dir> [--out <file>]
+       restorative-vibes submit <run.json> --email <addr> [--confirm] [--newsletter] [--include-repo-name] [--summary-file <path>]
 
 Exit codes: 0 ok, 1 usage or unreadable input, 2 methodology error, 3 no logic file, 4 tool error, 5 diff refused, 6 submit failed.
 `;

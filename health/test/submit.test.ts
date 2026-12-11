@@ -127,7 +127,7 @@ describe('submit: sending', () => {
     expect(out.stdout).toContain('Submitted. Thank you.');
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0] ?? [];
-    expect(url).toBe('https://app.vibecodedshit.com/api/submissions');
+    expect(url).toBe('https://restorative.dev/api/submissions');
     expect(init?.method).toBe('POST');
     expect(init?.headers).toEqual({ 'content-type': 'application/json' });
     expect(JSON.parse(init?.body ?? '')).toEqual(printed(out.stdout));
@@ -246,7 +246,7 @@ describe('submit: refusals', () => {
     let stderr = '';
     const code = await run(['submit'], { stdout: () => undefined, stderr: (t) => (stderr += t), cwd: dir });
     expect(code).toBe(EXIT.usage);
-    expect(stderr).toContain('Usage: vibecodedshit submit');
+    expect(stderr).toContain('Usage: restorative-vibes submit');
   });
 });
 

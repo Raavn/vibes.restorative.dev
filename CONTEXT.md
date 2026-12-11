@@ -1,7 +1,7 @@
-# vibecodedshit.com
+# vibes.restorative.dev
 
 ## Vision
-Let's make the vibecoded internet a better place. An open benchmark for codebase health. Health = how safely and cheaply someone with no memory of a codebase, whether a contractor or an AI agent, can make a correct change. Anyone can score their repository with a free Claude Code skill. Vibe-coded and Fragile results on TypeScript-only repos get an offer of a free, non-binding quote from Peter's team at VCS to fix the codebase.
+Let's make the vibecoded internet a better place. An open benchmark for codebase health. Health = how safely and cheaply someone with no memory of a codebase, whether a contractor or an AI agent, can make a correct change. Anyone can score their repository with a free Claude Code skill. Vibe-coded and Fragile results on TypeScript-only repos get an offer of a free, non-binding quote from Peter's team at Restorative Vibes to fix the codebase.
 
 Replaced the earlier vision (an awareness campaign about vibe-coding apps that already exist) on 2026-10-02.
 
@@ -11,22 +11,22 @@ Snappy, sarcastic, slightly controversial — but always educative. Not preachy.
 ## Approach
 1. **The methodology**: Six dimensions, 30 parameters, fixed rubrics, one health score and a band (Vibe-coded, Fragile, Stable, Agent-ready). Published under CC BY 4.0. Source: `health/methodology/v1.0/` in this repository.
 2. **The skill**: A Claude Code plugin with `/codebase-health`. The engine (`health/`) is licensed under the Elastic License 2.0. It runs the pinned scoring tool, then Claude explains the result. Without Docker it runs a static-only preview that is marked "not comparable" and cannot be submitted.
-3. **Submissions**: With the user's consent, the skill sends the scores and the email address the user gives to app.vibecodedshit.com. The repo name is off by default; a hash of the git remote URL is sent instead. The user sees the exact payload before anything is sent.
-4. **The average and your rank**: app.vibecodedshit.com computes the average score of submitted projects, counting each repo once (its latest full run, per methodology version). The landing page no longer shows it. Each submitter can look up their own rank and the score needed to reach the top 10, per methodology version. There is no public leaderboard; Peter has a private full leaderboard.
-5. **Lead generation**: Vibe-coded and Fragile results on TypeScript-only repos end with an offer of a free, non-binding quote from Peter's team at VCS to fix the codebase. Other repos get no offer.
+3. **Submissions**: With the user's consent, the skill sends the scores and the email address the user gives to restorative.dev. The repo name is off by default; a hash of the git remote URL is sent instead. The user sees the exact payload before anything is sent.
+4. **The average and your rank**: restorative.dev computes the average score of submitted projects, counting each repo once (its latest full run, per methodology version). The landing page no longer shows it. Each submitter can look up their own rank and the score needed to reach the top 10, per methodology version. There is no public leaderboard; Peter has a private full leaderboard.
+5. **Lead generation**: Vibe-coded and Fragile results on TypeScript-only repos end with an offer of a free, non-binding quote from Peter's team at Restorative Vibes to fix the codebase. Other repos get no offer.
 
 ## Brand Identity
-- The letter "i" is always replaced with the poop emoji in brand text
-- A single-use plastic disposable spoon is the brand symbol — wasteful, unnecessary, already exists in better forms
-- Color palette: `#CEA5C7` (mauve background), `#471044` (dark purple foreground)
+- Name: "🌱 Restorative Vibes". The seedling is a mark before the name; the name is spelled normally.
+- Styling: the Shapes `restorative` palette and typography (Montserrat), copied into the site's own CSS. Dark background gradient `#101D22` to `#0B2922` to `#080F12`, text `#E7F2EF`, muted `#A6B2B2`, borders `#374347`, highlight `#E36F4F` (hover `#FF8766`).
+- Succeeds vibecodedshit.com. The old domain redirects here with path-preserving 308s.
 
 ## Tech Stance
 The site itself uses zero build tools, zero frameworks, zero npm packages. Plain HTML, CSS, and JavaScript. That's the point.
 
-This rule applies to vibecodedshit.com only. The benchmark code in `health/` is not part of the site: it may use npm packages and has its own `package.json` there. There is no `package.json` at the repository root, and `.vercelignore` keeps `health/` out of the site deploy. app.vibecodedshit.com (the submission app) may use npm packages and a framework.
+This rule applies to vibes.restorative.dev only. The benchmark code in `health/` is not part of the site: it may use npm packages and has its own `package.json` there. There is no `package.json` at the repository root, and `.vercelignore` keeps `health/` out of the site deploy. restorative.dev (the submission app) may use npm packages and a framework.
 
 ## Repository layout
-- Repository root: the static site (`index.html`, `DESIGN.md`, this file). Vercel deploys it from the root with no build step. The landing page is a hero and a footer only. The hero has two CTAs: "Check how my app is doing" opens the Pack email dialog, which posts to app.vibecodedshit.com `/api/keys` and emails the Pack install instructions; "I have an emergency" (a blinking red light, steady under reduced motion) opens the emergency questionnaire.
+- Repository root: the static site (`index.html`, `DESIGN.md`, this file). Vercel deploys it from the root with no build step. The landing page is a hero and a footer only. The hero has two CTAs: "Check how my app is doing" opens the Pack email dialog, which posts to restorative.dev `/api/keys` and emails the Pack install instructions; "I have an emergency" (a blinking red light, steady under reduced motion) opens the emergency questionnaire.
 - `methodology/index.html`: the public copy of `health/methodology/v<version>/METHODOLOGY.md`, served at `/methodology/` (`health/` is not deployed). Hand-copied, so update it whenever the methodology changes.
 - `terms/index.html`: the public Emergency Save terms, served at `/terms/` and linked from the booking dialog. Hand-written from the Distro offer and the agreement draft in Mind 271f3dbf; update it whenever either changes.
 - `api/track.js`: zero-dependency Vercel function that turns visitor-tracking events from `index.html` into Telegram pings via x.aimeko.com notify. Needs `AIMEKO_TOKEN` on the Vercel project.
@@ -43,7 +43,7 @@ This rule applies to vibecodedshit.com only. The benchmark code in `health/` is 
 - **Rank**: a Submission's position among all Submissions for the same methodology version, by health, highest first. Equal health shares a rank and the next rank skips (1, 2, 2, 4). Shown only to its Submitter. _Avoid_: position, place, leaderboard spot.
 - **Top-10 threshold**: the health of the 10th-ranked Submission for a methodology version, the score a Submitter needs to reach the top 10. None while fewer than 10 Submissions exist.
 - **Version notice**: an email saying a new methodology version has shipped, which starts a fresh ranking. Every Submitter and everyone who signs up for benchmark updates on the site gets them. Plugin releases get no email; the skill's update check tells users. _Avoid_: release email, newsletter.
-- **VCS newsletter**: Peter's regular notes on codebase health and fixing it. Separate opt-in: submitting a score never subscribes anyone to it. _Avoid_: VCS notes, updates.
+- **Restorative Vibes newsletter**: Peter's regular notes on codebase health and fixing it. Separate opt-in: submitting a score never subscribes anyone to it. _Avoid_: Restorative Vibes notes, updates.
 - **Pack**: the `/codebase-health` Claude Code plugin, given free in exchange for an email address and delivered as install instructions by email. It scores the repo, ranks the Roadmap, shows the shortest route to its Target band, and writes the Route as Slices into the repo for the user's agent to work through. There is one Pack, not a separate paid package. _Avoid_: package, kit, $49 package.
 - **Step**: one parameter raised from its current score to its next anchor or level, the one the Roadmap quotes as its target. _Avoid_: task, fix, milestone.
 - **Route**: the shortest ordered list of Steps after which the displayed health reaches the Target band. Each Step is the one that raises health most at that point, and a parameter can recur for its following anchor. _Avoid_: track, path, plan.

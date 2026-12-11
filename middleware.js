@@ -5,7 +5,7 @@
 // the middleware context. The request always continues to the static file.
 
 const DEFAULT_NOTIFY_BASE_URL = "https://x.aimeko.com";
-const SITE = "vibecodedshit.com";
+const SITE = "vibes.restorative.dev";
 const RATE_LIMIT_MS = 30 * 60 * 1000;
 
 // Vendored from theloop/src/lib/bot-detection.ts. Generic crawlers (Googlebot,

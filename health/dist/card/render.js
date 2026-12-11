@@ -6,11 +6,12 @@ import { packageRoot } from '../methodology/load.js';
 import { escapeHtml as e } from '../report/escape.js';
 const WIDTH = 1200;
 const HEIGHT = 630;
-const BACKGROUND = '#CEA5C7';
-const FOREGROUND = '#471044';
-const FONT = 'Space Grotesk';
-// The brand replaces every "i" with 💩; the Noto Emoji subset supplies that one glyph.
-const BRAND = 'V\u{1F4A9}becodedsh\u{1F4A9}t.com';
+// Shapes `restorative` palette: brand-main, neutral-0 and brand-highlight.
+const BACKGROUND = '#101D22';
+const FOREGROUND = '#E7F2EF';
+const HIGHLIGHT = '#E36F4F';
+const FONT = 'Montserrat';
+const BRAND = 'Restorative Vibes';
 const HEADER_SIZE = 44;
 const HEADER_MAX_WIDTH = WIDTH - 2 * 60;
 const SCORE_SIZE = 240;
@@ -21,7 +22,7 @@ const PILL_PADDING = 28;
 function column(x, side, measure, filled) {
     const tier = side.tier.toUpperCase();
     const pill = Math.round(measure(tier, TIER_SIZE, TIER_SPACING)) + 2 * PILL_PADDING;
-    const outline = filled ? `fill="${FOREGROUND}"` : `fill="none" stroke="${FOREGROUND}" stroke-width="3"`;
+    const outline = filled ? `fill="${HIGHLIGHT}"` : `fill="none" stroke="${FOREGROUND}" stroke-width="3"`;
     return [
         `<text x="${x}" y="400" font-size="${SCORE_SIZE}" text-anchor="middle" fill="${FOREGROUND}">${e(side.score)}</text>`,
         `<rect x="${x - pill / 2}" y="452" width="${pill}" height="${PILL_HEIGHT}" rx="${PILL_HEIGHT / 2}" ${outline}/>`,
@@ -47,7 +48,7 @@ export function cardSvg(card, measure) {
 let wasm;
 let fonts;
 function options() {
-    fonts ??= ['SpaceGrotesk-Bold.ttf', 'NotoEmoji-Poop.ttf'].map((name) => readFileSync(path.join(packageRoot, 'assets', 'fonts', name)));
+    fonts ??= ['Montserrat-Bold.ttf'].map((name) => readFileSync(path.join(packageRoot, 'assets', 'fonts', name)));
     return { font: { fontBuffers: fonts, defaultFontFamily: FONT } };
 }
 function measure(text, fontSize, letterSpacing) {

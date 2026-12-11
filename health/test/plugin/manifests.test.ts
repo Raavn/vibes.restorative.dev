@@ -22,7 +22,7 @@ const pluginSchema = z.object({
 });
 
 const codexMarketplaceSchema = z.object({
-  name: z.literal('vibecodedshit'),
+  name: z.literal('restorative-vibes'),
   plugins: z.array(z.object({
     name: z.literal('codebase-health'),
     source: z.object({ source: z.literal('git-subdir'), url: z.string().url(), path: z.string().startsWith('./'), ref: z.string().optional() }),
@@ -37,7 +37,7 @@ describe('plugin manifests', () => {
   const pkg = z.object({ version: z.string(), license: z.string().optional() }).passthrough().parse(readJson(path.join(pluginRoot, 'package.json')));
 
   it('names the marketplace and plugin the landing page uses', () => {
-    expect(marketplace.name).toBe('vibecodedshit');
+    expect(marketplace.name).toBe('restorative-vibes');
     expect(marketplace.plugins.map((p) => p.name)).toEqual(['codebase-health']);
   });
 

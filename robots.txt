@@ -19,4 +19,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://vibecodedshit.com/sitemap.xml
+Sitemap: https://vibes.restorative.dev/sitemap.xml

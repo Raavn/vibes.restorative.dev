@@ -5,7 +5,7 @@ Codebase Health benchmark. See `methodology/v1.0/METHODOLOGY.md` for how scores 
 ## Run it with npx
 
 ```
-npx vibecodedshit scan .
+npx restorative-vibes scan .
 ```
 
 Needs Node 22 or later and `git`. No clone, no plugin, no repository access for anyone. In a terminal the scan walks you through it:
@@ -19,7 +19,7 @@ Needs Node 22 or later and `git`. No clone, no plugin, no repository access for 
 
 Every question defaults to No, and nothing leaves your machine without a yes. The scan itself only looks up your dependencies' names and versions on the public npm and PyPI registries (and OSV, if osv-scanner is installed).
 
-Without a terminal (CI, `CI` set, or piped output) nothing is asked: the scan falls back to a preview when Docker or the image is missing, prints the image build command, and submitting stays the explicit `npx vibecodedshit submit run.json --email <you@example.com> --confirm`.
+Without a terminal (CI, `CI` set, or piped output) nothing is asked: the scan falls back to a preview when Docker or the image is missing, prints the image build command, and submitting stays the explicit `npx restorative-vibes submit run.json --email <you@example.com> --confirm`.
 
 ## From a clone
 
@@ -37,8 +37,8 @@ Needs Node 22 or later, `git`, and `python3` for repositories with Python files.
 The CLI ships as a Claude Code plugin with a `/codebase-health` skill. The plugin root is this directory; the marketplace file is `.claude-plugin/marketplace.json` at the repository root.
 
 ```
-/plugin marketplace add Raavn/vibecodedshit.com
-/plugin install codebase-health@vibecodedshit
+/plugin marketplace add Raavn/vibes.restorative.dev
+/plugin install codebase-health@restorative-vibes
 /codebase-health [path]
 ```
 
@@ -49,14 +49,14 @@ The namespaced form `/codebase-health:codebase-health` also works. The skill run
 The same package ships as a Codex plugin. The manifest is `.codex-plugin/plugin.json` in this directory, the skill is `codex/skills/codebase-health/SKILL.md`, and the marketplace file is `.agents/plugins/marketplace.json` at the repository root. It runs the same `dist/bin.js`, `health:1.0` image and methodology as the Claude Code plugin, and submits through the same API.
 
 ```
-codex plugin marketplace add Raavn/vibecodedshit.com
+codex plugin marketplace add Raavn/vibes.restorative.dev
 ```
 
-Then install codebase-health from the Plugins Directory and run `$codebase-health [path]`. Update with `codex plugin marketplace upgrade vibecodedshit`. Runs and checkouts are kept in `${CODEX_HOME:-~/.codex}/codebase-health/`.
+Then install codebase-health from the Plugins Directory and run `$codebase-health [path]`. Update with `codex plugin marketplace upgrade restorative-vibes`. Runs and checkouts are kept in `${CODEX_HOME:-~/.codex}/codebase-health/`.
 
 ## Submitting a result
 
-Submission is opt-in. `health submit <run.json> --email <addr> [--confirm] [--newsletter] [--include-repo-name] [--summary-file <path>]` prints the full payload and sends it to app.vibecodedshit.com only with `--confirm`. The skill shows the payload and asks, with No as the default. Privacy page: https://app.vibecodedshit.com/privacy
+Submission is opt-in. `health submit <run.json> --email <addr> [--confirm] [--newsletter] [--include-repo-name] [--summary-file <path>]` prints the full payload and sends it to restorative.dev only with `--confirm`. The skill shows the payload and asks, with No as the default. Privacy page: https://restorative.dev/privacy
 
 - The repository is identified by the SHA-256 of its normalised git remote URL (the root commit when there is no remote). The name is sent only with `--include-repo-name`.
 - The email is required. It is used for your rank, for methodology version notices, and for the newsletter only with `--newsletter`.
@@ -71,4 +71,4 @@ Development: `dist/` is committed because plugin installs don't run a build. Run
 
 ## Publishing
 
-The package is `vibecodedshit` (public, Elastic-2.0). To release: bump `version` in `package.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `../version.json` together, then run `npm publish`. `prepublishOnly` builds `dist/` and runs `npm run verify`. Check the tarball first with `npm pack --dry-run`. Publishing needs an npm login with 2FA.
+The package is `restorative-vibes` (public, Elastic-2.0). To release: bump `version` in `package.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `../version.json` together, then run `npm publish`. `prepublishOnly` builds `dist/` and runs `npm run verify`. Check the tarball first with `npm pack --dry-run`. Publishing needs an npm login with 2FA.

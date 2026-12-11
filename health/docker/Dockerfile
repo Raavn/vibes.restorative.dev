@@ -139,4 +139,4 @@ WORKDIR /work
 
 # Bumped whenever the set of tools a full run needs from the image changes. A full scan refuses an image whose
 # label differs from IMAGE_REVISION in src/exec/docker.ts, so an image built before the change is rebuilt.
-LABEL dev.vibecodedshit.health.revision="2"
+LABEL dev.dev.restorative.vibes.health.revision="2"

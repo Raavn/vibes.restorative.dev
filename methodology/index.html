@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Methodology v1.0 - vibecodedshit.com</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💩</text></svg>">
-  <meta name="description" content="How the vibecodedshit.com codebase health score is computed: six dimensions, 30 parameters, fixed rubrics. Methodology version 1.0, CC BY 4.0.">
+  <title>Methodology v1.0 - vibes.restorative.dev</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <meta name="description" content="How the vibes.restorative.dev codebase health score is computed: six dimensions, 30 parameters, fixed rubrics. Methodology version 1.0, CC BY 4.0.">
   <meta property="og:title" content="Codebase Health Methodology, version 1.0">
   <meta property="og:description" content="How the codebase health score is computed: six dimensions, 30 parameters, fixed rubrics.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://vibecodedshit.com/methodology/">
-  <link rel="canonical" href="https://vibecodedshit.com/methodology/">
+  <meta property="og:url" content="https://vibes.restorative.dev/methodology/">
+  <link rel="canonical" href="https://vibes.restorative.dev/methodology/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Codebase Health Methodology, version 1.0",
-    "description": "How the vibecodedshit.com codebase health score is computed: six dimensions, 30 parameters, fixed rubrics.",
-    "url": "https://vibecodedshit.com/methodology/",
+    "description": "How the vibes.restorative.dev codebase health score is computed: six dimensions, 30 parameters, fixed rubrics.",
+    "url": "https://vibes.restorative.dev/methodology/",
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "publisher": { "@type": "Organization", "name": "VibeCodedShit", "url": "https://vibecodedshit.com/" }
+    "publisher": { "@type": "Organization", "name": "Restorative Vibes", "url": "https://vibes.restorative.dev/" }
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,13 +27,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #CEA5C7;
-      --fg: #471044;
-      --fg-muted: rgba(71, 16, 68, 0.6);
-      --surface: rgba(255, 255, 255, 0.22);
-      --surface-strong: rgba(255, 255, 255, 0.35);
-      --border: rgba(71, 16, 68, 0.18);
-      --shadow: 0 24px 48px rgba(44, 17, 43, 0.06);
+      --bg: linear-gradient(135deg, #101d22 0%, #0b2922 50%, #080f12 100%);
+      --bg-solid: #101D22;
+      --highlight: #E36F4F;
+      --highlight-hover: #FF8766;
+      --on-highlight: #0B2922;
+      --fg: #E7F2EF;
+      --fg-muted: #A6B2B2;
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-strong: rgba(255, 255, 255, 0.10);
+      --border: #374347;
+      --shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
       --radius-sm: 0.5rem;
       --radius-md: 1rem;
       --radius-lg: 2rem;
@@ -45,8 +49,10 @@
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       background: var(--bg);
+      background-attachment: fixed;
+      min-height: 100vh;
       color: var(--fg);
-      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-family: 'Montserrat', system-ui, sans-serif;
       overflow-x: hidden;
       line-height: 1.6;
     }
@@ -55,7 +61,7 @@
     .topbar {
       position: sticky; top: 0; z-index: 2;
       padding: 1rem 1.25rem;
-      background: rgba(206, 165, 199, 0.72);
+      background: rgba(16, 29, 34, 0.85);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -112,12 +118,12 @@
     .doc a { color: var(--fg); font-weight: 700; }
     .doc code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      font-size: 0.88em; background: rgba(255, 255, 255, 0.45);
+      font-size: 0.88em; background: rgba(255, 255, 255, 0.08);
       border-radius: 0.35rem; padding: 0.05rem 0.35rem;
     }
     .doc pre {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      font-size: 0.92rem; background: rgba(255, 255, 255, 0.55);
+      font-size: 0.92rem; background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border); border-radius: var(--radius-md);
       padding: 0.75rem 0.9rem; margin-bottom: 1rem; overflow-x: auto;
     }
@@ -151,7 +157,7 @@
 
     footer {
       text-align: center; padding: 3rem 2rem; font-size: 0.85rem;
-      color: var(--bg); background: var(--fg);
+      color: var(--fg-muted); background: #080F12; border-top: 1px solid var(--border);
     }
     footer .no-frameworks { font-style: italic; margin-bottom: 0.5rem; opacity: 0.75; }
 
@@ -166,7 +172,7 @@
       .nav {
         display: none; position: absolute; top: 100%; left: 0; right: 0;
         flex-direction: column; gap: 0; padding: 0.5rem 1rem 0.75rem;
-        background: rgba(206, 165, 199, 0.72); backdrop-filter: blur(10px);
+        background: rgba(16, 29, 34, 0.85); backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--border);
       }
       .nav.open { display: flex; }
@@ -178,7 +184,7 @@
   <main>
     <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand" href="/">vibecodedsh*t</a>
+        <a class="brand" href="/">🌱 Restorative Vibes</a>
         <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav"><span></span></button>
         <nav class="nav" id="primary-nav" aria-label="Primary">
           <a href="/#measures">What it measures</a>
@@ -615,12 +621,12 @@ layers = ["billing.api", "billing.services", "billing.domain"]</code></pre>
 <ul><li>The methodology version is in <code>methodology.yaml</code> and in every <code>run.json</code>.</li><li>Any change that can change a score creates a new version: a weight, an anchor, a band, a threshold, a rule, a preset, or the scope. Wording changes that cannot change a score do not.</li><li>Runs from different methodology versions are never compared.</li><li>Tool upgrades produce a new image digest. Runs with different digests are not compared either.</li></ul>
 <h2 id="s11">11. Sources</h2>
 <ul><li>AGENTS.md. <a href="https://agents.md" rel="noreferrer">https://agents.md</a></li><li>Arguelles, Ivanković, Bender. Code Coverage Best Practices. Google Testing Blog, 2020. <a href="https://testing.googleblog.com/2020/08/code-coverage-best-practices.html" rel="noreferrer">https://testing.googleblog.com/2020/08/code-coverage-best-practices.html</a></li><li>Beck, K. Extreme Programming Explained, 2nd ed. Addison-Wesley, 2004 (Ten-Minute Build).</li><li>Campbell, G. A. Cognitive Complexity: A new way of measuring understandability. SonarSource, 2018. <a href="https://www.sonarsource.com/docs/CognitiveComplexity.pdf" rel="noreferrer">https://www.sonarsource.com/docs/CognitiveComplexity.pdf</a></li><li>Cockburn, A. Hexagonal Architecture (Ports and Adapters), 2005. <a href="https://alistair.cockburn.us/hexagonal-architecture/" rel="noreferrer">https://alistair.cockburn.us/hexagonal-architecture/</a></li><li>CWE-798: Use of Hard-coded Credentials. <a href="https://cwe.mitre.org/data/definitions/798.html" rel="noreferrer">https://cwe.mitre.org/data/definitions/798.html</a></li><li>dependency-cruiser rules reference. <a href="https://github.com/sverweij/dependency-cruiser/blob/main/doc/rules-reference.md" rel="noreferrer">https://github.com/sverweij/dependency-cruiser/blob/main/doc/rules-reference.md</a></li><li>deptry rules. <a href="https://deptry.com/rules-violations/" rel="noreferrer">https://deptry.com/rules-violations/</a></li><li>ESLint max-lines rule, default 300. <a href="https://eslint.org/docs/latest/rules/max-lines" rel="noreferrer">https://eslint.org/docs/latest/rules/max-lines</a></li><li>Evans, E. Domain-Driven Design. Addison-Wesley, 2003.</li><li>FastAPI: Bigger Applications - Multiple Files. <a href="https://fastapi.tiangolo.com/tutorial/bigger-applications/" rel="noreferrer">https://fastapi.tiangolo.com/tutorial/bigger-applications/</a></li><li>FIRST. CVSS v3.1 Specification, qualitative severity rating scale. <a href="https://www.first.org/cvss/v3.1/specification-document" rel="noreferrer">https://www.first.org/cvss/v3.1/specification-document</a></li><li>Fowler, M. Continuous Integration. <a href="https://martinfowler.com/articles/continuousIntegration.html" rel="noreferrer">https://martinfowler.com/articles/continuousIntegration.html</a></li><li>gitleaks. <a href="https://github.com/gitleaks/gitleaks" rel="noreferrer">https://github.com/gitleaks/gitleaks</a></li><li>HackSoft Django Styleguide. <a href="https://github.com/HackSoftware/Django-Styleguide" rel="noreferrer">https://github.com/HackSoftware/Django-Styleguide</a></li><li>import-linter contract types. <a href="https://import-linter.readthedocs.io/en/stable/contract_types.html" rel="noreferrer">https://import-linter.readthedocs.io/en/stable/contract_types.html</a></li><li>jscpd. <a href="https://github.com/kucherenko/jscpd" rel="noreferrer">https://github.com/kucherenko/jscpd</a></li><li>knip. <a href="https://knip.dev" rel="noreferrer">https://knip.dev</a></li><li>Martin, R. C. Agile Software Development: Principles, Patterns, and Practices. Prentice Hall, 2002 (the Acyclic Dependencies Principle).</li><li>Martin, R. C. Clean Architecture. Prentice Hall, 2017 (the Dependency Rule).</li><li>McCabe, T. J. A Complexity Measure. IEEE Transactions on Software Engineering, 1976 (cyclomatic complexity, threshold 10).</li><li>mypy command line: --strict. <a href="https://mypy.readthedocs.io/en/stable/command_line.html" rel="noreferrer">https://mypy.readthedocs.io/en/stable/command_line.html</a></li><li>Next.js: Server and Client Components, keeping server-only code out of the client environment. <a href="https://nextjs.org/docs/app/getting-started/server-and-client-components" rel="noreferrer">https://nextjs.org/docs/app/getting-started/server-and-client-components</a></li><li>npm ci documentation. <a href="https://docs.npmjs.com/cli/commands/npm-ci" rel="noreferrer">https://docs.npmjs.com/cli/commands/npm-ci</a></li><li>OSV schema (published, withdrawn, aliases). <a href="https://ossf.github.io/osv-schema/" rel="noreferrer">https://ossf.github.io/osv-schema/</a></li><li>PEP 484: Type Hints. <a href="https://peps.python.org/pep-0484/" rel="noreferrer">https://peps.python.org/pep-0484/</a></li><li>Pylint too-many-lines (C0302), max-module-lines default 1000.</li><li>Pyright configuration: typeCheckingMode. <a href="https://microsoft.github.io/pyright/#/configuration" rel="noreferrer">https://microsoft.github.io/pyright/#/configuration</a></li><li>Ruff rules. <a href="https://docs.astral.sh/ruff/rules/" rel="noreferrer">https://docs.astral.sh/ruff/rules/</a></li><li>Semantic Versioning 2.0.0, item 4 (major version zero). <a href="https://semver.org" rel="noreferrer">https://semver.org</a></li><li>SonarQube default quality gate (Sonar way): coverage on new code at least 80%.</li><li>SonarQube default quality gate (Sonar way): duplicated lines on new code at most 3%.</li><li>SonarQube rule S3776 (Cognitive Complexity of functions should not be too high), default threshold 15.</li><li>The Twelve-Factor App, III. Config. <a href="https://12factor.net/config" rel="noreferrer">https://12factor.net/config</a></li><li>TypeScript TSConfig reference: noUncheckedIndexedAccess. <a href="https://www.typescriptlang.org/tsconfig#noUncheckedIndexedAccess" rel="noreferrer">https://www.typescriptlang.org/tsconfig#noUncheckedIndexedAccess</a></li><li>TypeScript TSConfig reference: strict. <a href="https://www.typescriptlang.org/tsconfig#strict" rel="noreferrer">https://www.typescriptlang.org/tsconfig#strict</a></li><li>typescript-eslint rules. <a href="https://typescript-eslint.io/rules/" rel="noreferrer">https://typescript-eslint.io/rules/</a></li><li>TypeScript: Type checking JavaScript files (checkJs). <a href="https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html" rel="noreferrer">https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html</a></li><li>vulture. <a href="https://github.com/jendrikseipp/vulture" rel="noreferrer">https://github.com/jendrikseipp/vulture</a></li></ul>
-      <p class="license">This methodology is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt it, including commercially, if you credit vibecodedshit.com and indicate any changes.</p>
+      <p class="license">This methodology is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt it, including commercially, if you credit vibes.restorative.dev and indicate any changes.</p>
     </article>
 
     <footer>
       <div class="no-frameworks">No frameworks were harmed in the making of this site.</div>
-      <div>&copy; 2026 vibecodedshit.com · Plain HTML, CSS and JS.</div>
+      <div>&copy; 2026 vibes.restorative.dev · Plain HTML, CSS and JS.</div>
     </footer>
   </main>
 

@@ -8,7 +8,7 @@ import { buildRoute, routeLines } from '../route/select.js';
 import { writeRouteFiles } from '../route/write.js';
 import { EXIT, type CliIo } from './common.js';
 
-const ROUTE_USAGE = 'Usage: vibecodedshit route <run.json> --out <dir>\n       vibecodedshit route --check <dir> <run.json>\n';
+const ROUTE_USAGE = 'Usage: restorative-vibes route <run.json> --out <dir>\n       restorative-vibes route --check <dir> <run.json>\n';
 
 export function runRoute(argv: string[], io: CliIo): number {
   let parsed;

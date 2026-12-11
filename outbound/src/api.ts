@@ -4,7 +4,7 @@ import path from 'node:path';
 import type { Candidate, OwnerContact } from './github.js';
 import type { Finding } from './finding.js';
 
-export const DEFAULT_API_BASE = 'https://app.vibecodedshit.com';
+export const DEFAULT_API_BASE = 'https://restorative.dev';
 
 export interface LeadPayload extends Finding, OwnerContact {
   repoFullName: string;

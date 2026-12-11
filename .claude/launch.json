@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "vibecodedshit",
+      "name": "restorative-vibes",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "/Users/raavn/ServerRoot/vibecodedshit.com", "-l", "3456"],
+      "runtimeArgs": ["serve", "/Users/raavn/ServerRoot/vibes.restorative.dev", "-l", "3456"],
       "port": 3456
     }
   ]

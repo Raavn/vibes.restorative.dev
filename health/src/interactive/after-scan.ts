@@ -107,9 +107,9 @@ async function requestQuote(run: RunFile, methodology: Methodology, ctx: AfterSc
       io.stdout('Quote requested. Peter will reply by email.\n');
       return;
     }
-    io.stderr(`The quote request failed (${response.status}): ${(await response.text()).slice(0, 300)}. Reach Peter at https://vibecodedshit.com\n`);
+    io.stderr(`The quote request failed (${response.status}): ${(await response.text()).slice(0, 300)}. Reach Peter at https://vibes.restorative.dev\n`);
   } catch (err) {
-    io.stderr(`The quote request failed: ${err instanceof Error ? err.message : String(err)}. Reach Peter at https://vibecodedshit.com\n`);
+    io.stderr(`The quote request failed: ${err instanceof Error ? err.message : String(err)}. Reach Peter at https://vibes.restorative.dev\n`);
   }
 }
 

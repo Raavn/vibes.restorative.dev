@@ -10,7 +10,7 @@ npm --prefix outbound run find -- --limit 10
 
 Flags: `--limit` (default 10), `--signals lovable,v0,bolt,replit`, `--max-scans` (default 60), `--dry-run` (scan, post nothing).
 
-The script imports the scanner from `../health/src`, so `health/` needs its own dependencies installed first. Needs `gh` logged in, Docker with `health:1.0` built (`npm --prefix health run image:build`), and `AIMEKO_TOKEN` in the environment or `~/ServerRoot/.env.agents`. `LEADS_API_BASE` overrides `https://app.vibecodedshit.com`.
+The script imports the scanner from `../health/src`, so `health/` needs its own dependencies installed first. Needs `gh` logged in, Docker with `health:1.0` built (`npm --prefix health run image:build`), and `AIMEKO_TOKEN` in the environment or `~/ServerRoot/.env.agents`. `LEADS_API_BASE` overrides `https://restorative.dev`.
 
 Rules:
 

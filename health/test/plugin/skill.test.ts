@@ -25,7 +25,7 @@ describe.each([
     expect(skill).toContain('Never pass --confirm before the user has answered yes in this conversation.');
     expect(skill).toContain('Never submit from an unattended run.');
     expect(skill).toContain('Include the repository name and the newsletter only if the user opts in to each separately.');
-    expect(skill).toContain('https://app.vibecodedshit.com/privacy');
+    expect(skill).toContain('https://restorative.dev/privacy');
   });
 
   it('offers a non-noreply git email as the default and never stores it', () => {
@@ -47,13 +47,13 @@ describe.each([
   it('limits the quote offer to vibe_coded and fragile TypeScript-only repos', () => {
     expect(skill).toContain('Make the quote offer only when health.band is vibe_coded or fragile and `reportOnly.pythonInScope` in run.json is `false`.');
     expect(skill).toContain('a missing value counts as Python');
-    expect(skill).toContain("Peter's team at VCS will be happy to help you with that. Would you like a free, non-binding quote?");
+    expect(skill).toContain("Peter's team at Restorative Vibes will be happy to help you with that. Would you like a free, non-binding quote?");
     expect(skill).not.toContain('Peter Kisel');
-    expect(skill).toContain('https://vibecodedshit.com');
+    expect(skill).toContain('https://vibes.restorative.dev');
   });
 
   it('posts a quote request only after the user confirmed the payload, defaulting to No', () => {
-    expect(skill).toContain('https://app.vibecodedshit.com/api/quote-requests');
+    expect(skill).toContain('https://restorative.dev/api/quote-requests');
     expect(skill).toContain('Send this quote request? Default: No.');
     expect(skill).toContain('Any other answer: say nothing more and stop.');
     expect(skill).toContain('Never include the repository name.');
@@ -106,7 +106,7 @@ describe.each([
   });
 
   it('uses the update endpoint and the image build script', () => {
-    expect(skill).toContain('https://app.vibecodedshit.com/api/version');
+    expect(skill).toContain('https://restorative.dev/api/version');
     const pkg = JSON.parse(readFileSync(path.join(pluginRoot, 'package.json'), 'utf8')) as { scripts: Record<string, string> };
     expect(pkg.scripts['image:build']).toBeDefined();
     expect(skill).toContain('run image:build');
@@ -131,7 +131,7 @@ describe('Codex SKILL.md', () => {
   });
 
   it('uses the Codex update command and manifest', () => {
-    expect(codexSkill).toContain('codex plugin marketplace upgrade vibecodedshit');
+    expect(codexSkill).toContain('codex plugin marketplace upgrade restorative-vibes');
     expect(codexSkill).toContain('${PLUGIN_ROOT}/.codex-plugin/plugin.json');
   });
 });

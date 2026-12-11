@@ -1,10 +1,10 @@
 {
-  "name": "vibecodedshit",
+  "name": "restorative-vibes",
   "owner": {
     "name": "Peter Kisel"
   },
   "metadata": {
-    "description": "Tools from vibecodedshit.com for measuring and improving codebase health."
+    "description": "Tools from vibes.restorative.dev for measuring and improving codebase health."
   },
   "plugins": [
     {

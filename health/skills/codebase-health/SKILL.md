@@ -54,7 +54,7 @@ When the target is not a git repository, scan it as it is; when the user named a
 
 Open with one line naming the repository: "I'm going to take you through the health scan of <basename of the target path>."
 
-Run `docker info` and `docker image inspect health:1.0 --format '{{ index .Config.Labels "dev.vibecodedshit.health.revision" }}'`. The image is current when the printed revision equals the value on the `LABEL dev.vibecodedshit.health.revision` line of `${CLAUDE_PLUGIN_ROOT}/docker/Dockerfile`.
+Run `docker info` and `docker image inspect health:1.0 --format '{{ index .Config.Labels "dev.dev.restorative.vibes.health.revision" }}'`. The image is current when the printed revision equals the value on the `LABEL dev.dev.restorative.vibes.health.revision` line of `${CLAUDE_PLUGIN_ROOT}/docker/Dockerfile`.
 
 - Both succeed and the image is current: tell the user in one line that a full scan runs their install, tests, build and every check inside Docker, with network access only during dependency install and the vulnerability lookup. Then scan:
   `node "${CLAUDE_PLUGIN_ROOT}/dist/bin.js" scan <target> --out "<RUN_DIR>/run.json"`
@@ -129,10 +129,10 @@ Skip this step, and do not mention submission, when the run is a preview, when `
 
 1. Write a summary of 3 to 6 sentences to `<RUN_DIR>/summary.txt`. It condenses the explanation from step 4 and contains no file names, paths, repository name, code or email.
 2. Find the default email: the output of `git config user.email` in the target. Offer it only when it is not empty and does not end in `@users.noreply.github.com`.
-3. Ask once with AskUserQuestion: "Submit this result to vibecodedshit.com? Anonymous counts across submissions may be published, never a repository name or an email. Default: No." with No as the first option. Default answer: No. Any answer other than an explicit yes means do nothing; say "Not submitted." and skip the rest of this step.
+3. Ask once with AskUserQuestion: "Submit this result to vibes.restorative.dev? Anonymous counts across submissions may be published, never a repository name or an email. Default: No." with No as the first option. Default answer: No. Any answer other than an explicit yes means do nothing; say "Not submitted." and skip the rest of this step.
 4. After a yes, ask for the email with AskUserQuestion. The default option is the address from item 2 when there is one; the user can pick Other to type a different one. The plugin stores nothing.
-5. Ask "Include the repository name?" (default No) and "Also get the VCS newsletter?" (default No). State the exact `repoName` value that would be sent. Include the repository name and the newsletter only if the user opts in to each separately.
-6. Run `node "${CLAUDE_PLUGIN_ROOT}/dist/bin.js" submit "<RUN_DIR>/run.json" --summary-file "<RUN_DIR>/summary.txt" --email <addr>`, adding `--include-repo-name` and `--newsletter` for the opt-ins the user accepted, without `--confirm`. Show the full payload before asking again. Show the privacy page link too: https://app.vibecodedshit.com/privacy
+5. Ask "Include the repository name?" (default No) and "Also get the Restorative Vibes newsletter?" (default No). State the exact `repoName` value that would be sent. Include the repository name and the newsletter only if the user opts in to each separately.
+6. Run `node "${CLAUDE_PLUGIN_ROOT}/dist/bin.js" submit "<RUN_DIR>/run.json" --summary-file "<RUN_DIR>/summary.txt" --email <addr>`, adding `--include-repo-name` and `--newsletter` for the opt-ins the user accepted, without `--confirm`. Show the full payload before asking again. Show the privacy page link too: https://restorative.dev/privacy
 7. Ask "Send exactly this payload? Default: No." with AskUserQuestion. Only on an explicit yes run the same command with `--confirm`. Any other answer: say "Not submitted."
 8. After `--confirm`, report success or the error. On success, copy the line the CLI printed, for example "Rank 7 of 42. Top 10 starts at 61.5.", and do not compute or reword it. When the CLI exits with an error, show it; a 409 means the repository was already submitted with a different email.
 
@@ -140,11 +140,11 @@ The email is used for the rank, for methodology version notices, and for the new
 
 ### 6. Update check
 
-Run `curl -fs --max-time 5 https://app.vibecodedshit.com/api/version`. It returns JSON like `{"plugin": "x.y.z", "methodology": "x.y"}`. On a non-zero exit, empty output, invalid JSON or any other shape, skip this step silently and never mention it.
+Run `curl -fs --max-time 5 https://restorative.dev/api/version`. It returns JSON like `{"plugin": "x.y.z", "methodology": "x.y"}`. On a non-zero exit, empty output, invalid JSON or any other shape, skip this step silently and never mention it.
 
 Installed versions: plugin = `version` in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`; methodology = `methodology.version` in run.json. Compare as numeric dotted versions.
 
-- Newer plugin, print one line: `Update available: codebase-health <installed> -> <latest>. Run: claude plugin marketplace update vibecodedshit && claude plugin update codebase-health@vibecodedshit, then restart Claude Code.`
+- Newer plugin, print one line: `Update available: codebase-health <installed> -> <latest>. Run: claude plugin marketplace update restorative-vibes && claude plugin update codebase-health@restorative-vibes, then restart Claude Code.`
 - Newer methodology, print one line: `Methodology <latest> is available (this run used <v>). Update the plugin the same way.`
 
 Do not run the update.
@@ -153,16 +153,16 @@ Do not run the update.
 
 Make this the last step, after the update check. Skip it, and print nothing, when `health.band` is not `vibe_coded` or `fragile`, when the band is null, when the run is invalid, when `reportOnly.pythonInScope` is not `false` (a missing value counts as Python), or when no user can answer (`claude -p`, a scheduled task, a subagent). It applies to preview and full runs.
 
-1. Ask with AskUserQuestion: "Your score is <band name>. Peter's team at VCS will be happy to help you with that. Would you like a free, non-binding quote?" Options: "Yes" and "No thanks". Any answer other than an explicit yes means say nothing more and stop.
+1. Ask with AskUserQuestion: "Your score is <band name>. Peter's team at Restorative Vibes will be happy to help you with that. Would you like a free, non-binding quote?" Options: "Yes" and "No thanks". Any answer other than an explicit yes means say nothing more and stop.
 2. After a yes, ask in plain chat for the name, the email and an optional note, then ask with AskUserQuestion for the live URL of the app (free text, optional) and for two picked buckets: users (`0`, `1-99`, `100-999`, `1000+`) and monthly revenue (`none`, `under-1k`, `1k-10k`, `10k+`). Each is optional; leave out what the user skips. Offer the email given in the Submit step of this run as the default when there is one. Leave out `company` and a blank note.
 3. Build the request body in `<RUN_DIR>/quote-request.json` with one call, passing RUN_DIR, the target path, the name, the email and the note as arguments:
    `node -e "<script>" "<RUN_DIR>" "<target>" "<name>" "<email>" "<note>"`
    The script reads `<RUN_DIR>/run.json` and `<RUN_DIR>/health-report.html` and writes a JSON object with: `contact` (`name`, `email`, and `note` when not blank), `liveUrl`, `userCount` and `revenue` when given (the picked bucket strings, copied as they are), `methodologyVersion` = `methodology.version`, `health` = `health.displayed`, `band` = `health.band`, `repoHash`, `run` = the whole run.json object and `report` = the report file as a string. `repoHash` is the lower-case hex SHA-256 of the trimmed output of `git -C <target> remote get-url origin`, or of the absolute target path when there is no origin remote. Never include the repository name. The script copies values and computes nothing but the hash.
-4. Show the user: `contact`, `health`, `band`, `methodologyVersion` and `repoHash` verbatim, the absolute paths of run.json and the report, and one line saying their full contents are sent too, that they contain file paths but no source code, and that the quote request goes to https://app.vibecodedshit.com/api/quote-requests. Show the privacy page link: https://app.vibecodedshit.com/privacy
+4. Show the user: `contact`, `health`, `band`, `methodologyVersion` and `repoHash` verbatim, the absolute paths of run.json and the report, and one line saying their full contents are sent too, that they contain file paths but no source code, and that the quote request goes to https://restorative.dev/api/quote-requests. Show the privacy page link: https://restorative.dev/privacy
 5. Ask with AskUserQuestion: "Send this quote request? Default: No." Options: "Don't send" first, then "Send it". Any other answer: say nothing more and stop.
 6. After "Send it", run:
-   `curl -sS --max-time 30 -X POST -H 'Content-Type: application/json' --data-binary @"<RUN_DIR>/quote-request.json" -w '\nHTTP %{http_code}' https://app.vibecodedshit.com/api/quote-requests`
-   HTTP 201 is success: say in one line that Peter's team has been notified and will reply by email. Anything else, or a curl error: show the error text and point to https://vibecodedshit.com.
+   `curl -sS --max-time 30 -X POST -H 'Content-Type: application/json' --data-binary @"<RUN_DIR>/quote-request.json" -w '\nHTTP %{http_code}' https://restorative.dev/api/quote-requests`
+   HTTP 201 is success: say in one line that Peter's team has been notified and will reply by email. Anything else, or a curl error: show the error text and point to https://vibes.restorative.dev.
 
 When the Slices were written, say one sentence before asking, framing the quote as the alternative to doing the Slices yourself (for example: "You can work through the Slices with your agent, or Peter's team can do it for you."). The question text itself stays as written.
 

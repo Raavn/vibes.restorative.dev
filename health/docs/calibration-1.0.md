@@ -11,7 +11,7 @@ Mind task 163fbc37. Proposals only: nothing under `methodology/` changes here an
 | Date | 2026-10-12 |
 | Methodology | 1.0 |
 | As-of date (all runs) | 2026-10-12 |
-| CLI commit | `ecd8d762a60502a8b5be3a8f90139c6d1669ea80` (vibecodedshit.com `main`) |
+| CLI commit | `ecd8d762a60502a8b5be3a8f90139c6d1669ea80` (vibes.restorative.dev `main`) |
 | Image | `health:1.0`, `sha256:8b7198554b895e12cfde074f3c2fe025fb63719fc43d19299eba460b80923700` |
 | Static tools | knip 6.39.0, dependency-cruiser 18.5.0, eslint 9.39.5, eslint-plugin-sonarjs 4.2.2, jscpd 5.4.0, osv-scanner 2.6.0, gitleaks 8.30.1, complexipy 8.0.1, vulture 2.16, deptry 0.25.1, grimp 3.17, import-linter 2.15 |
 | Machine | Linux, Intel i3-12100, 8 CPUs, 31 GB RAM, docker-ce 29.8.2 (containers capped at the methodology's 4 CPU / 8 GB) |

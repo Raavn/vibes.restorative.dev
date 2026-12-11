@@ -90,11 +90,11 @@ describe('report: rendering rules', () => {
     expect(html).not.toContain('<script');
     expect(html).not.toMatch(/\ssrc=/);
     // The one allowed link is the help line.
-    expect(html.replaceAll(' href="https://vibecodedshit.com"', '')).not.toMatch(/\shref=/);
+    expect(html.replaceAll(' href="https://vibes.restorative.dev"', '')).not.toMatch(/\shref=/);
   });
 
-  it('allows exactly one link, to vibecodedshit.com, and only for a vibe_coded or fragile run', () => {
-    const link = '<a href="https://vibecodedshit.com">';
+  it('allows exactly one link, to vibes.restorative.dev, and only for a vibe_coded or fragile run', () => {
+    const link = '<a href="https://vibes.restorative.dev">';
     for (const scores of [[10, 10, 10, 10, 10, 10], [50, 50, 50, 50, 50, 50]]) {
       const html = renderReport(makeRun({ scores }), methodology);
       expect(html.split(link)).toHaveLength(2);

@@ -100,10 +100,10 @@ async function requestQuote(run, methodology, ctx, emailFor) {
             io.stdout('Quote requested. Peter will reply by email.\n');
             return;
         }
-        io.stderr(`The quote request failed (${response.status}): ${(await response.text()).slice(0, 300)}. Reach Peter at https://vibecodedshit.com\n`);
+        io.stderr(`The quote request failed (${response.status}): ${(await response.text()).slice(0, 300)}. Reach Peter at https://vibes.restorative.dev\n`);
     }
     catch (err) {
-        io.stderr(`The quote request failed: ${err instanceof Error ? err.message : String(err)}. Reach Peter at https://vibecodedshit.com\n`);
+        io.stderr(`The quote request failed: ${err instanceof Error ? err.message : String(err)}. Reach Peter at https://vibes.restorative.dev\n`);
     }
 }
 /** After an interactive scan: offer the leaderboard, then a quote for Vibe-coded and Fragile apps. Nothing is sent without a yes. */

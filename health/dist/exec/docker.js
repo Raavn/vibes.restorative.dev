@@ -120,10 +120,10 @@ export function createDockerRunner(runner, spawn = nodeSpawn, cacheDir = package
     };
 }
 /**
- * The image label a full scan checks. Bump it with `LABEL dev.vibecodedshit.health.revision` in docker/Dockerfile
+ * The image label a full scan checks. Bump it with `LABEL dev.dev.restorative.vibes.health.revision` in docker/Dockerfile
  * whenever the tools a full run needs from the image change, so an image built before the change is rebuilt.
  */
-export const IMAGE_REVISION_LABEL = 'dev.vibecodedshit.health.revision';
+export const IMAGE_REVISION_LABEL = 'dev.dev.restorative.vibes.health.revision';
 export const IMAGE_REVISION = '2';
 /**
  * `docker image inspect <tag>`: the image id (a locally built image has no RepoDigest). An image whose revision label

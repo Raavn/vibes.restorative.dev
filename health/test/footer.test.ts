@@ -20,12 +20,12 @@ describe('scan footer', () => {
     expect(text).toContain('Skipped (needs Docker): 6.1.');
     expect(text).toContain('Your code stayed on this machine.');
     expect(text).toContain('Only full, comparable runs');
-    expect(text).not.toContain('npx vibecodedshit submit');
+    expect(text).not.toContain('npx restorative-vibes submit');
   });
 
   it('prints the submit command after a comparable full run', () => {
     const text = footer(run({}), '/tmp/run.json');
-    expect(text).toContain('npx vibecodedshit submit /tmp/run.json --email <you@example.com>');
+    expect(text).toContain('npx restorative-vibes submit /tmp/run.json --email <you@example.com>');
     expect(text).toContain('--confirm');
   });
 

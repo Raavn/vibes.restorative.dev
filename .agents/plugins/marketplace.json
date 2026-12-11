@@ -1,14 +1,14 @@
 {
-  "name": "vibecodedshit",
+  "name": "restorative-vibes",
   "interface": {
-    "displayName": "VibeCodedShit"
+    "displayName": "Restorative Vibes"
   },
   "plugins": [
     {
       "name": "codebase-health",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/Raavn/vibecodedshit.com.git",
+        "url": "https://github.com/Raavn/vibes.restorative.dev.git",
         "path": "./health",
         "ref": "main"
       },

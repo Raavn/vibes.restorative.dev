@@ -1,10 +1,10 @@
 {
   "name": "codebase-health",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Scan a codebase with the Codebase Health benchmark and get an explained report.",
   "author": {
     "name": "Peter Kisel"
   },
-  "homepage": "https://vibecodedshit.com",
+  "homepage": "https://vibes.restorative.dev",
   "license": "Elastic-2.0"
 }

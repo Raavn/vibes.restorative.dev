@@ -14,7 +14,7 @@ describe('licences', () => {
   });
 
   it('ships an OFL licence beside each bundled font', () => {
-    for (const font of ['SpaceGrotesk', 'NotoEmoji']) {
+    for (const font of ['Montserrat']) {
       const file = path.join(pluginRoot, `assets/fonts/${font}-OFL.txt`);
       expect(existsSync(file)).toBe(true);
       expect(readFileSync(file, 'utf8')).toContain('SIL Open Font License, Version 1.1');

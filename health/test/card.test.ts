@@ -58,7 +58,7 @@ describe('card: svg', () => {
 
   it('shows the brand and repository, both scores and the tier under each', () => {
     const svg = cardSvg(card, measure);
-    expect(svg).toContain('>V\u{1F4A9}becodedsh\u{1F4A9}t.com report for laya-server</text>');
+    expect(svg).toContain('>Restorative Vibes report for laya-server</text>');
     expect(svg).toContain('>38</text>');
     expect(svg).toContain('>70</text>');
     expect(svg).toContain('>VIBE-CODED</text>');
@@ -71,7 +71,7 @@ describe('card: svg', () => {
     expect(svg).toContain(`report for &lt;${'x'.repeat(60)}&gt;</text>`);
     const size = Number(/y="110" font-size="(\d+)"/.exec(svg)?.[1]);
     expect(size).toBeLessThan(44);
-    expect(measure(`V💩becodedsh💩t.com report for <${'x'.repeat(60)}>`, size)).toBeLessThanOrEqual(1080);
+    expect(measure(`Restorative Vibes report for <${'x'.repeat(60)}>`, size)).toBeLessThanOrEqual(1080);
   });
 });
 
@@ -103,6 +103,6 @@ describe('card: command', () => {
     const history = mkdtempSync(path.join(tmpdir(), 'health-card-'));
     const result = await cli(['card', save(history, 'a', makeRun({ repo }), 1)], history);
     expect(result.code).toBe(EXIT.usage);
-    expect(result.stderr).toContain('Usage: vibecodedshit card');
+    expect(result.stderr).toContain('Usage: restorative-vibes card');
   });
 });

@@ -18,7 +18,7 @@ export function footer(run, outFile, interactive = false) {
     if (interactive)
         return `${lines.join('\n')}\n`;
     if (run.valid && run.comparable && run.mode === 'full') {
-        lines.push(`To compare your result on app.vibecodedshit.com, run: npx vibecodedshit submit ${outFile} --email <you@example.com>`);
+        lines.push(`To compare your result on restorative.dev, run: npx restorative-vibes submit ${outFile} --email <you@example.com>`);
         lines.push('It prints the payload first and sends nothing unless you add --confirm.');
     }
     else {

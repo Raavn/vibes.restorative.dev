@@ -1,6 +1,6 @@
 {
-  "name": "vibecodedshit",
-  "version": "0.3.0",
+  "name": "restorative-vibes",
+  "version": "1.0.0",
   "description": "Codebase Health benchmark CLI",
   "license": "Elastic-2.0",
   "type": "module",
@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "bin": {
-    "vibecodedshit": "dist/bin.js"
+    "restorative-vibes": "dist/bin.js"
   },
   "files": [
     "dist",
