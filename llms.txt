@@ -8,11 +8,32 @@
 - [FAQ](https://vibes.restorative.dev/faq/): what it is, how to get a score, what is sent, licences.
 - [Emergency Save terms](https://vibes.restorative.dev/terms/): the $100 emergency call and the one-day Emergency Save.
 
+## Score bands
+
+- 0-39: Vibe-coded
+- 40-59: Fragile
+- 60-79: Stable
+- 80-100: Agent-ready
+
+## Six dimensions
+
+- Safety net
+- Type & static rigor
+- Architecture & boundaries
+- Complexity & maintainability
+- Dependency & security hygiene
+- Operability & feedback loop
+
 ## Get a score
 
 - [Source repository](https://github.com/Raavn/vibes.restorative.dev): the methodology and the scoring engine (Elastic License 2.0).
+- Without a plugin, run in your repository: `npx restorative-vibes scan .` (runs on your machine, uploads nothing)
 - Add the plugin to Claude Code: `/plugin marketplace add Raavn/vibes.restorative.dev`
 - Install it: `/plugin install codebase-health@restorative-vibes`
 - Run it: `/codebase-health`
 - Add the plugin to Codex: `codex plugin marketplace add Raavn/vibes.restorative.dev`, then install codebase-health from the Plugins Directory
 - Run it in Codex: `$codebase-health`
+
+## Optional
+
+- [Full text for LLMs](https://vibes.restorative.dev/llms-full.txt): the FAQ answers, bands and dimensions as plain markdown.
