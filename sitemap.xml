@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vibes.restorative.dev/</loc></url>
-  <url><loc>https://vibes.restorative.dev/methodology/</loc></url>
-  <url><loc>https://vibes.restorative.dev/faq/</loc></url>
-  <url><loc>https://vibes.restorative.dev/terms/</loc></url>
+  <url><loc>https://vibes.restorative.dev/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://vibes.restorative.dev/methodology/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://vibes.restorative.dev/faq/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://vibes.restorative.dev/terms/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>

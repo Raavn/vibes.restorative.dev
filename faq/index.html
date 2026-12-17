@@ -11,6 +11,27 @@
   <meta property="og:description" content="Answers about the codebase health benchmark.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vibes.restorative.dev/faq/">
+  <meta property="og:site_name" content="Restorative Vibes">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://vibes.restorative.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Restorative Vibes: a free codebase health score">
+  <meta name="twitter:image" content="https://vibes.restorative.dev/og.png">
+  <meta name="twitter:image:alt" content="Restorative Vibes: a free codebase health score">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="vibes.restorative.dev FAQ">
+  <meta name="twitter:description" content="Answers about the codebase health benchmark.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vibes.restorative.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://vibes.restorative.dev/faq/" }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
@@ -167,6 +188,30 @@
         "@type": "Answer",
         "text": "Vibe-coded and Fragile results on TypeScript-only repos end with an offer of a free, non-binding quote from Peter's team at Restorative Vibes to fix the codebase. Other repos get no offer."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check if my vibe-coded app is production ready?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run the free codebase-health scan on your repository. It scores how safely and cheaply someone with no memory of the codebase can make a correct change, across six dimensions and 30 parameters, and places the result in one of four bands: 0-39 Vibe-coded, 40-59 Fragile, 60-79 Stable and 80-100 Agent-ready. Run /codebase-health in Claude Code, $codebase-health in Codex, or npx restorative-vibes scan . without a plugin. It runs on your machine and uploads nothing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an AI-agent-ready codebase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An AI-agent-ready codebase is one an AI agent can change safely and cheaply without prior memory of it. On the codebase health score that is the Agent-ready band, 80-100. Health is how safely and cheaply someone with no memory of a codebase, whether a contractor or an AI agent, can make a correct change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free codebase health checker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. vibes.restorative.dev is a free, open benchmark for codebase health. Run the codebase-health Claude Code plugin, the Codex plugin, or npx restorative-vibes scan . in your repository. It runs on your machine and uploads nothing. The Pack is free for an email address. The methodology is published under CC BY 4.0 and the engine is licensed under the Elastic License 2.0."
+      }
     }
   ]
 }
@@ -216,6 +261,15 @@
 
       <h2>Is there an offer for bad scores?</h2>
       <p>Vibe-coded and Fragile results on TypeScript-only repos end with an offer of a free, non-binding quote from Peter's team at Restorative Vibes to fix the codebase. Other repos get no offer.</p>
+
+      <h2>How do I check if my vibe-coded app is production ready?</h2>
+      <p>Run the free codebase-health scan on your repository. It scores how safely and cheaply someone with no memory of the codebase can make a correct change, across six dimensions and 30 parameters, and places the result in one of four bands: 0-39 Vibe-coded, 40-59 Fragile, 60-79 Stable and 80-100 Agent-ready. Run /codebase-health in Claude Code, $codebase-health in Codex, or npx restorative-vibes scan . without a plugin. It runs on your machine and uploads nothing.</p>
+
+      <h2>What is an AI-agent-ready codebase?</h2>
+      <p>An AI-agent-ready codebase is one an AI agent can change safely and cheaply without prior memory of it. On the codebase health score that is the Agent-ready band, 80-100. Health is how safely and cheaply someone with no memory of a codebase, whether a contractor or an AI agent, can make a correct change.</p>
+
+      <h2>Is there a free codebase health checker?</h2>
+      <p>Yes. vibes.restorative.dev is a free, open benchmark for codebase health. Run the codebase-health Claude Code plugin, the Codex plugin, or npx restorative-vibes scan . in your repository. It runs on your machine and uploads nothing. The Pack is free for an email address. The methodology is published under CC BY 4.0 and the engine is licensed under the Elastic License 2.0.</p>
     </article>
 
     <footer>

@@ -1,0 +1,81 @@
+# vibes.restorative.dev
+
+> A free, open benchmark for codebase health. Health is how safely and cheaply someone with no memory of a codebase, whether a contractor or an AI agent, can make a correct change.
+
+Pages: [Methodology v1.0](https://vibes.restorative.dev/methodology/), [FAQ](https://vibes.restorative.dev/faq/), [Emergency Save terms](https://vibes.restorative.dev/terms/). Short index: [llms.txt](https://vibes.restorative.dev/llms.txt).
+
+## Score bands
+
+- 0-39: Vibe-coded
+- 40-59: Fragile
+- 60-79: Stable
+- 80-100: Agent-ready
+
+## Six dimensions
+
+- Safety net
+- Type & static rigor
+- Architecture & boundaries
+- Complexity & maintainability
+- Dependency & security hygiene
+- Operability & feedback loop
+
+## Get a score
+
+- Without a plugin, run in your repository: `npx restorative-vibes scan .`
+- Claude Code: `/plugin marketplace add Raavn/vibes.restorative.dev`, then `/plugin install codebase-health@restorative-vibes`, then `/codebase-health`
+- Codex: `codex plugin marketplace add Raavn/vibes.restorative.dev`, install codebase-health from the Plugins Directory, then `$codebase-health`
+
+## FAQ
+
+### What is vibes.restorative.dev?
+
+vibes.restorative.dev is a free, open benchmark for codebase health. It scores how safely and cheaply someone with no memory of a codebase, such as a contractor or an AI agent, can make a correct change.
+
+### What does codebase health mean?
+
+Health is how safely and cheaply someone with no memory of a codebase, whether a contractor or an AI agent, can make a correct change.
+
+### How do I get a score?
+
+Run the codebase-health Claude Code plugin. Add it with /plugin marketplace add Raavn/vibes.restorative.dev, install it with /plugin install codebase-health@restorative-vibes, then run /codebase-health. In Codex, add it with codex plugin marketplace add Raavn/vibes.restorative.dev, install codebase-health from the Plugins Directory, then run $codebase-health. Without a plugin, run npx restorative-vibes scan . in your repository; it runs on your machine and uploads nothing. The Pack is free for an email address.
+
+### What does the score measure?
+
+The score covers six dimensions and 30 parameters: Safety net, Type & static rigor, Architecture & boundaries, Complexity & maintainability, Dependency & security hygiene, and Operability & feedback loop.
+
+### What are the score bands?
+
+The health score has four bands: 0-39 Vibe-coded, 40-59 Fragile, 60-79 Stable, and 80-100 Agent-ready.
+
+### What data is sent?
+
+Scores are sent only with your consent, and you see the exact payload before anything is sent. The repo name is off by default; a hash of the git remote URL is sent instead.
+
+### What is the static preview?
+
+Without Docker the skill runs a static-only preview. It is marked not comparable and cannot be submitted.
+
+### How is it licensed?
+
+The methodology is published under CC BY 4.0. The engine is licensed under the Elastic License 2.0.
+
+### Who runs vibes.restorative.dev?
+
+vibes.restorative.dev is run by Peter's team at Restorative Vibes.
+
+### Is there an offer for bad scores?
+
+Vibe-coded and Fragile results on TypeScript-only repos end with an offer of a free, non-binding quote from Peter's team at Restorative Vibes to fix the codebase. Other repos get no offer.
+
+### How do I check if my vibe-coded app is production ready?
+
+Run the free codebase-health scan on your repository. It scores how safely and cheaply someone with no memory of the codebase can make a correct change, across six dimensions and 30 parameters, and places the result in one of four bands: 0-39 Vibe-coded, 40-59 Fragile, 60-79 Stable and 80-100 Agent-ready. Run /codebase-health in Claude Code, $codebase-health in Codex, or npx restorative-vibes scan . without a plugin. It runs on your machine and uploads nothing.
+
+### What is an AI-agent-ready codebase?
+
+An AI-agent-ready codebase is one an AI agent can change safely and cheaply without prior memory of it. On the codebase health score that is the Agent-ready band, 80-100. Health is how safely and cheaply someone with no memory of a codebase, whether a contractor or an AI agent, can make a correct change.
+
+### Is there a free codebase health checker?
+
+Yes. vibes.restorative.dev is a free, open benchmark for codebase health. Run the codebase-health Claude Code plugin, the Codex plugin, or npx restorative-vibes scan . in your repository. It runs on your machine and uploads nothing. The Pack is free for an email address. The methodology is published under CC BY 4.0 and the engine is licensed under the Elastic License 2.0.
