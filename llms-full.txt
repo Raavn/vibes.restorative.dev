@@ -2,7 +2,7 @@
 
 > A free, open benchmark for codebase health. Health is how safely and cheaply someone with no memory of a codebase, whether a contractor or an AI agent, can make a correct change.
 
-Pages: [Methodology v1.0](https://vibes.restorative.dev/methodology/), [FAQ](https://vibes.restorative.dev/faq/), [Emergency Save terms](https://vibes.restorative.dev/terms/). Short index: [llms.txt](https://vibes.restorative.dev/llms.txt).
+Pages: [Methodology v1.0](https://vibes.restorative.dev/methodology/), [FAQ](https://vibes.restorative.dev/faq/), [Emergency call terms](https://vibes.restorative.dev/terms/). Short index: [llms.txt](https://vibes.restorative.dev/llms.txt).
 
 ## Score bands
 
