@@ -5,7 +5,7 @@ import type { Candidate } from './github.js';
 import type { Finding } from './finding.js';
 import type { Contact, UsersSignal } from './homepage.js';
 
-export const DEFAULT_API_BASE = 'https://restorative.dev';
+export const DEFAULT_API_BASE = 'https://business.restorative.dev';
 
 export interface LeadPayload extends Finding, Contact {
   repoFullName: string;
@@ -38,12 +38,23 @@ export function loadToken(env: NodeJS.ProcessEnv = process.env, envFile = path.j
   return null;
 }
 
+/** The app names the top finding's columns after the methodology parameter it is about. */
+function toApi({ findingParam, findingFile, findingLine, findingDetail, ...lead }: LeadPayload | ReturnType<typeof storedToPayload>) {
+  return {
+    ...lead,
+    worstParameter: findingParam,
+    worstParameterFile: findingFile,
+    worstParameterLine: findingLine,
+    worstParameterDetail: findingDetail?.slice(0, 500) ?? null,
+  };
+}
+
 /** Upserts one lead through the app's AI API. Re-posting a repo updates the finding and never resets its status. */
 export async function postLead(lead: LeadPayload | ReturnType<typeof storedToPayload>, token: string, base: string, fetchImpl: typeof fetch = fetch): Promise<void> {
   const res = await fetchImpl(`${base.replace(/\/$/, '')}/api/ai/leads`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-ai-token': token },
-    body: JSON.stringify(lead),
+    body: JSON.stringify(toApi(lead)),
   });
   if (!res.ok) throw new Error(`POST /api/ai/leads ${res.status}: ${(await res.text()).slice(0, 300)}`);
 }
