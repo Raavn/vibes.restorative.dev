@@ -591,12 +591,16 @@
       <h3 id="booking-title">Book an emergency call</h3>
       <ul>
         <li>A paid call is a fixed slot both of us keep. You skip the line, and the call happens.</li>
-        <li>$100 for a 60-minute emergency call, paid when you book. The fee is for the call, not the minutes.</li>
+        <li>$200 for a 60-minute emergency call, paid when you book. The fee is for the call, not the minutes.</li>
+        <li>Before the call we run the Vibes scan on your code. For that we need access to your repository; we arrange it by email after you book.</li>
+        <li>On the call we go through the results and tell you what to focus on with your AI agent.</li>
+        <li>You get the skills to fix it yourself and to avoid a low score in the future.</li>
+        <li>We show you how to check how your score is developing.</li>
         <li>You get a written diagnosis after the call.</li>
         <li>Non-refundable once booked. You can reschedule within the next 2 business days; after that the fee is kept. We try to accommodate last-minute changes.</li>
         <li id="booking-hours">No weekend slots. Calls run on workdays, 09:00-18:00 Prague time.</li>
       </ul>
-      <a class="btn primary" id="booking-link" href="#" target="_blank" rel="noopener" data-track-click="click_book_call">Book and pay $100</a>
+      <a class="btn primary" id="booking-link" href="#" target="_blank" rel="noopener" data-track-click="click_book_call">Book and pay $200</a>
       <p class="booking-terms"><a href="/terms/" target="_blank" rel="noopener">Full terms</a></p>
     </div>
   </dialog>
@@ -630,7 +634,7 @@
         </div>
         <div id="emergency-step3" hidden>
           <h3>We can help.</h3>
-          <p>Someone will reach out within 24 hours. Want a fixed time instead? Book a $100 call: you pick the slot, and we both show up.</p>
+          <p>Someone will reach out within 24 hours. Want a fixed time instead? Book a $200 call: you pick the slot, and we both show up.</p>
           <button class="btn primary" type="button" id="emergency-book-open" hidden>Skip the line</button>
         </div>
         <div class="form-status" id="emergency-status" role="status" aria-live="polite"></div>
@@ -777,7 +781,7 @@
     (function () {
       'use strict';
 
-      // Hosted calendar link with $100 payment at booking. Set by hand; empty hides the button.
+      // Hosted calendar link with $200 payment at booking. Set by hand; empty hides the button.
       const BOOKING_URL = 'https://calendar.app.google/b6CzetM9KNzqRsKTA';
 
       const openBtn = document.getElementById('emergency-book-open');
