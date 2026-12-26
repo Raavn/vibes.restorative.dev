@@ -37,6 +37,17 @@ describe('postLead', () => {
     }) as unknown as typeof fetch);
     expect(JSON.parse(body).reportHtml).toBe('<html></html>');
   });
+  it('sends the finding under the names the app stores', async () => {
+    let body = '';
+    const finding = { findingParam: '5.1', findingFile: null, findingLine: null, findingDetail: 'next 13.0.0' };
+    await postLead({ ...lead, ...finding }, 't', 'http://x', (async (_url: string, init: RequestInit) => {
+      body = String(init.body);
+      return new Response('{}', { status: 200 });
+    }) as unknown as typeof fetch);
+    expect(JSON.parse(body)).toEqual({
+      repoFullName: 'a/b', worstParameter: '5.1', worstParameterFile: null, worstParameterLine: null, worstParameterDetail: 'next 13.0.0',
+    });
+  });
   it('throws on a non-2xx answer', async () => {
     await expect(postLead(lead, 't', 'http://x', (async () => new Response('bad', { status: 400 })) as unknown as typeof fetch)).rejects.toThrow('400');
   });
