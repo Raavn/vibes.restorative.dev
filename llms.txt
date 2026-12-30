@@ -8,6 +8,10 @@
 - [FAQ](https://vibes.restorative.dev/faq/): what it is, how to get a score, what is sent, licences.
 - [Emergency call terms](https://vibes.restorative.dev/terms/): the $200 emergency call.
 
+## Optional repairs
+
+The scan is free. If your TypeScript project scores Vibe-coded or Fragile, you can request a free quote. The €249 Vibes fix pass covers the issues marked as fixable in your report, tests and a follow-up scan. Larger changes are quoted separately.
+
 ## Score bands
 
 - 0-39: Vibe-coded
